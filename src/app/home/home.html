@@ -1,0 +1,47 @@
+<div class="home-container p-4">
+
+<!-- Résultats recherche --> 
+ <div *ngIf="searchActive"> 
+  <h2 class="text-xl font-bold mb-2">Votre recherche :</h2> 
+  <div class="movies-carousel flex gap-4 overflow-x-auto"> 
+    <mat-card *ngFor="let movie of popularMovies" class="movie-card flex-shrink-0 w-48 cursor-pointer" (click)="goToDetails(movie.id)"> 
+      <img mat-card-image [src]="getImageUrl(movie.poster_path)" alt="{{movie.title}}"> 
+      <mat-card-title>{{movie.title}}</mat-card-title> 
+      <mat-card-subtitle>{{movie.release_date | date:'dd/MM/yyyy'}}</mat-card-subtitle>
+     </mat-card> </div> 
+    </div>
+
+
+  <!-- Affichage WatchList si flag activé -->
+  <div *ngIf="showWatchList">
+    <h2 class="text-xl font-bold mb-2">Ma WatchList</h2>
+    <div class="movies-carousel flex gap-4 overflow-x-auto">
+      <mat-card *ngFor="let movie of movies" class="movie-card flex-shrink-0 w-48 cursor-pointer" (click)="goToDetails(movie.id)">
+        <img mat-card-image [src]="getImageUrl(movie.poster_path)" alt="{{movie.title}}">
+        <mat-card-title>{{movie.title}}</mat-card-title>
+        <mat-card-subtitle>{{movie.release_date | date:'dd/MM/yyyy'}}</mat-card-subtitle>
+      </mat-card>
+    </div>
+  </div>
+
+  <!-- Films populaires et à venir si pas de recherche et pas WatchList -->
+  <ng-container *ngIf="!searchActive && !showWatchList">
+    <h2 class="text-xl font-bold mb-2">Films populaires</h2>
+    <div class="movies-carousel flex gap-4 overflow-x-auto">
+      <mat-card *ngFor="let movie of popularMovies" class="movie-card flex-shrink-0 w-48 cursor-pointer" (click)="goToDetails(movie.id)">
+        <img mat-card-image [src]="getImageUrl(movie.poster_path)" alt="{{movie.title}}">
+        <mat-card-title>{{movie.title}}</mat-card-title>
+        <mat-card-subtitle>{{movie.release_date | date:'dd/MM/yyyy'}}</mat-card-subtitle>
+      </mat-card>
+    </div>
+
+    <h2 class="text-xl font-bold mt-6 mb-2">À venir</h2>
+    <div class="movies-grid grid grid-cols-2 md:grid-cols-4 gap-4">
+      <mat-card *ngFor="let movie of upcomingMovies" class="movie-card cursor-pointer" (click)="goToDetails(movie.id)">
+        <img mat-card-image [src]="getImageUrl(movie.poster_path)" alt="{{movie.title}}">
+        <mat-card-title>{{movie.title}}</mat-card-title>
+        <mat-card-subtitle>{{movie.release_date | date:'dd/MM/yyyy'}}</mat-card-subtitle>
+      </mat-card>
+    </div>
+  </ng-container>
+</div>

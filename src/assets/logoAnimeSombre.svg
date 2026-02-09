@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 120" role="img" aria-labelledby="titleAnimDark descAnimDark">
+  <title id="titleAnimDark">MediaTracker — version sombre animée</title>
+  <desc id="descAnimDark">Triangle de lecture pulsant et barres d’onde animées sur fond foncé, texte clair.</desc>
+
+  <!-- Fond sombre -->
+  <rect width="480" height="120" fill="#0f1724"></rect>
+
+  <!-- Icône -->
+  <g transform="translate(20,18)">
+    <circle cx="46" cy="46" r="46" fill="#1f8ef1"></circle>
+
+    <!-- Play triangle pulsant -->
+    <polygon points="36,30 36,62 66,46" fill="#ffffff">
+      <animateTransform attributeName="transform" type="scale" values="1;1.05;1" dur="1.8s" repeatCount="indefinite" additive="sum"></animateTransform>
+    </polygon>
+
+    <!-- Barres d’onde animées -->
+    <g transform="translate(74,-6)" fill="#ffffff" opacity="0.95">
+      <rect x="0" y="36" width="4" height="20" rx="1">
+        <animate attributeName="height" values="20;34;20" dur="1.4s" repeatCount="indefinite"></animate>
+        <animate attributeName="y" values="36;28;36" dur="1.4s" repeatCount="indefinite"></animate>
+      </rect>
+      <rect x="8" y="28" width="4" height="28" rx="1">
+        <animate attributeName="height" values="28;40;28" dur="1.4s" begin="0.2s" repeatCount="indefinite"></animate>
+        <animate attributeName="y" values="28;22;28" dur="1.4s" begin="0.2s" repeatCount="indefinite"></animate>
+      </rect>
+      <rect x="16" y="20" width="4" height="36" rx="1">
+        <animate attributeName="height" values="36;50;36" dur="1.4s" begin="0.4s" repeatCount="indefinite"></animate>
+        <animate attributeName="y" values="20;13;20" dur="1.4s" begin="0.4s" repeatCount="indefinite"></animate>
+      </rect>
+      <rect x="24" y="28" width="4" height="28" rx="1">
+        <animate attributeName="height" values="28;40;28" dur="1.4s" begin="0.6s" repeatCount="indefinite"></animate>
+        <animate attributeName="y" values="28;22;28" dur="1.4s" begin="0.6s" repeatCount="indefinite"></animate>
+      </rect>
+      <rect x="32" y="36" width="4" height="20" rx="1">
+        <animate attributeName="height" values="20;34;20" dur="1.4s" begin="0.8s" repeatCount="indefinite"></animate>
+        <animate attributeName="y" values="36;28;36" dur="1.4s" begin="0.8s" repeatCount="indefinite"></animate>
+      </rect>
+    </g>
+  </g>
+
+  <!-- Texte -->
+  <text x="170" y="78" font-family="Inter, Roboto, Arial, sans-serif" font-weight="700" font-size="40" fill="#ffffff">
+    Media
+    <tspan fill="#1f8ef1">Tracker</tspan>
+  </text>
+</svg>

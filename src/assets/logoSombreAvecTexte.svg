@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 120" role="img" aria-labelledby="titleA descA">
+  <title id="titleA">MediaTracker — version sombre</title>
+  <desc id="descA">Logo MediaTracker avec fond sombre, texte clair.</desc>
+
+  <rect width="480" height="120" fill="#0f1724"></rect>
+
+  <g transform="translate(20,18)">
+    <circle cx="46" cy="46" r="46" fill="#1f8ef1"></circle>
+    <polygon points="36,30 36,62 66,46" fill="#ffffff"></polygon>
+    <g transform="translate(74,-6)" fill="#ffffff" opacity="0.95">
+      <rect x="0" y="36" width="4" height="20" rx="1"></rect>
+      <rect x="8" y="28" width="4" height="28" rx="1"></rect>
+      <rect x="16" y="20" width="4" height="36" rx="1"></rect>
+      <rect x="24" y="28" width="4" height="28" rx="1"></rect>
+      <rect x="32" y="36" width="4" height="20" rx="1"></rect>
+    </g>
+  </g>
+
+  <text x="170" y="78" font-family="Inter, Roboto, Arial, sans-serif" font-weight="700" font-size="40" fill="#ffffff">
+    Media
+    <tspan fill="#1f8ef1">Tracker</tspan>
+  </text>
+</svg>

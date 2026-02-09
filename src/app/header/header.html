@@ -1,0 +1,41 @@
+<div class="flex items-center justify-between mb-6 bg-[#0f1724] p-4">
+  <!-- Logo -->
+  <img src="assets/logoAnimeSombre.svg" alt="MediaTracker logo" class="w-1/4 h-auto cursor-pointer" (click)="goHome()">
+
+  <!-- Barre de recherche avec menu intégré -->
+  <div class="relative flex items-center w-1/2">
+    <mat-form-field appearance="fill" class="flex-1">
+      <mat-label>Rechercher un film ou une série</mat-label>
+      <input matInput [(ngModel)]="searchQuery" (keyup.enter)="searchMovies()" class="w-full">
+    </mat-form-field>
+
+    <!-- Bouton pour ouvrir le menu genres -->
+    <button mat-icon-button class="ml-2 mb-2 text-white" (click)="showGenres = !showGenres" #filterBtn>
+      <mat-icon style="color: white !important;">filter_list</mat-icon>
+    </button>
+
+    <!-- Menu déroulant genres -->
+    <div
+      *ngIf="showGenres"
+      class="absolute top-full right-0 mt-1 bg-[#1e293b] rounded shadow-lg p-2 max-h-36 overflow-y-auto w-48 z-10">
+      <ng-container *ngFor="let g of genres">
+        <label class="flex items-center gap-2 px-2 py-1 cursor-pointer w-full text-white">
+          <input type="checkbox"
+                 [checked]="selectedGenres[g.id]"
+                 (change)="toggleGenre(g.id)"
+                 class="h-4 w-4 accent-blue-500"/>
+          {{ g.name }}
+        </label>
+      </ng-container>
+    </div>
+
+    <!-- Bouton rechercher -->
+    <button mat-raised-button color="primary" class="ml-2 mb-2 " (click)="searchMovies(); showGenres = false;">
+      Rechercher
+    </button>
+
+   <p class="text-white ml-2 mb-2 cursor-pointer hover:underline" (click)="goToWatchList()">
+  Ma WatchList
+</p>
+  </div>
+</div>
